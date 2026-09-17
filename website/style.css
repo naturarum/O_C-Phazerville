@@ -136,3 +136,6 @@ footer a { color: var(--accent2); }
   background: var(--panel); color: var(--dim);
   border-color: var(--border); cursor: not-allowed; pointer-events: none;
 }
+
+.meter-note { color: var(--accent); font-size: .8rem; margin-top: .25rem; }
+.estimate-note { color: var(--dim); font-size: .75rem; margin: .1rem 0 0; }

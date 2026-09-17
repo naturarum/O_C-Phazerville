@@ -9,7 +9,8 @@
     "eeprom_pool": 896,
     "eeprom_pool_no_hemisphere": 996,
     "baseline_flash": 93020,
-    "baseline_eeprom": 310
+    "baseline_eeprom": 310,
+    "flash_overestimate_pct": 7
   },
   "targets": [
     {

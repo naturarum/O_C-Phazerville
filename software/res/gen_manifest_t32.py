@@ -148,6 +148,14 @@ def main():
             "eeprom_pool_no_hemisphere": 2048 - 960 - 92,  # 996
             "baseline_flash": base.get("flash"),
             "baseline_eeprom": base.get("eeprom"),
+            # Adding per-item flash costs always OVER-estimates, because apps
+            # share code that gets counted once by the linker. Measured over 14
+            # random real builds (res/flash_estimate_error.json): mean +1.19%,
+            # worst +6.86%, never under. So a config predicted at or under the
+            # limit definitely fits; one predicted slightly over may still fit,
+            # and only the real build can say. EEPROM has no such slack: that
+            # figure is exact.
+            "flash_overestimate_pct": 7,
         },
         "targets": [{"id": i, "defines": d, "label": l} for i, d, l in TARGETS],
         "features": [{"id": i, "define": d, "name": n, "desc": s}

@@ -1,0 +1,188 @@
+[
+ {
+  "apps": [
+   "BYTEBEATGEN",
+   "SCENES",
+   "ASR"
+  ],
+  "groups": [
+   "WEIRDSTUFF"
+  ],
+  "predicted": 130688,
+  "actual": 128024,
+  "err": 2664,
+  "pct": 2.0808598387802286
+ },
+ {
+  "apps": [
+   "NEURAL_NETWORK"
+  ],
+  "groups": [
+   "SEQUENCING",
+   "WEIRDSTUFF"
+  ],
+  "predicted": 196948,
+  "actual": 195804,
+  "err": 1144,
+  "pct": 0.58425772711487
+ },
+ {
+  "apps": [
+   "ASR",
+   "CHORDS"
+  ],
+  "groups": [],
+  "predicted": 115780,
+  "actual": 114956,
+  "err": 824,
+  "pct": 0.716795991509795
+ },
+ {
+  "apps": [
+   "POLYLFO",
+   "ASR",
+   "ENIGMA",
+   "CHORDS"
+  ],
+  "groups": [],
+  "predicted": 141128,
+  "actual": 139904,
+  "err": 1224,
+  "pct": 0.8748856358645929
+ },
+ {
+  "apps": [
+   "POLYLFO"
+  ],
+  "groups": [],
+  "predicted": 105900,
+  "actual": 105900,
+  "err": 0,
+  "pct": 0.0
+ },
+ {
+  "apps": [
+   "NEURAL_NETWORK",
+   "REFERENCES",
+   "BYTEBEATGEN",
+   "SCENES",
+   "POLYLFO"
+  ],
+  "groups": [],
+  "predicted": 138392,
+  "actual": 135232,
+  "err": 3160,
+  "pct": 2.3367250354945575
+ },
+ {
+  "apps": [
+   "PIQUED"
+  ],
+  "groups": [
+   "LOGIC_UTILITY"
+  ],
+  "predicted": 142588,
+  "actual": 142588,
+  "err": 0,
+  "pct": 0.0
+ },
+ {
+  "apps": [
+   "NEURAL_NETWORK",
+   "PIQUED"
+  ],
+  "groups": [],
+  "predicted": 120884,
+  "actual": 120884,
+  "err": 0,
+  "pct": 0.0
+ },
+ {
+  "apps": [
+   "H1200",
+   "NEURAL_NETWORK",
+   "PONG",
+   "METAQ",
+   "BBGEN"
+  ],
+  "groups": [
+   "SEQUENCING"
+  ],
+  "predicted": 206188,
+  "actual": 204236,
+  "err": 1952,
+  "pct": 0.9557570653557649
+ },
+ {
+  "apps": [
+   "NEURAL_NETWORK",
+   "PASSENCORE",
+   "BBGEN"
+  ],
+  "groups": [
+   "MODULATION",
+   "QUANTIZERS",
+   "WEIRDSTUFF"
+  ],
+  "predicted": 194164,
+  "actual": 191580,
+  "err": 2584,
+  "pct": 1.3487837978912203
+ },
+ {
+  "apps": [
+   "NEURAL_NETWORK",
+   "PIQUED"
+  ],
+  "groups": [],
+  "predicted": 120884,
+  "actual": 120884,
+  "err": 0,
+  "pct": 0.0
+ },
+ {
+  "apps": [
+   "SEQUINS",
+   "PASSENCORE",
+   "PIQUED",
+   "ASR",
+   "H1200"
+  ],
+  "groups": [
+   "WEIRDSTUFF",
+   "LOGIC_UTILITY",
+   "QUANTIZERS"
+  ],
+  "predicted": 230832,
+  "actual": 216008,
+  "err": 14824,
+  "pct": 6.862708788563387
+ },
+ {
+  "apps": [
+   "MIDI",
+   "CHORDS",
+   "SCENES"
+  ],
+  "groups": [
+   "CRAZYTOWN"
+  ],
+  "predicted": 129808,
+  "actual": 129424,
+  "err": 384,
+  "pct": 0.29669922116454445
+ },
+ {
+  "apps": [
+   "SEQUINS"
+  ],
+  "groups": [
+   "CRAZYTOWN",
+   "MODULATION"
+  ],
+  "predicted": 171168,
+  "actual": 170048,
+  "err": 1120,
+  "pct": 0.6586375611592021
+ }
+]

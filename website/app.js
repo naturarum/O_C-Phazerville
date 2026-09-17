@@ -94,35 +94,59 @@ function budget() {
   const eepromUsed = pickedApps.reduce((s, a) => s + (a.eeprom || 0), 0);
   // NO_HEMISPHERE removes the applet system, so groups stop costing anything.
   const groupFlash = noHemi ? 0 : pickedGroups.reduce((s, g) => s + (g.flash || 0), 0);
-  const flashUsed = M.limits.baseline_flash
+  const flashEst = M.limits.baseline_flash
     + pickedApps.reduce((s, a) => s + (a.flash || 0), 0) + groupFlash;
 
-  return { eepromUsed, eepromAvail, flashUsed, flashTotal: M.limits.flash, noHemi, pickedApps };
+  // Adding costs up always over-estimates (shared code is counted once by the
+  // linker, not once per app). So the real size sits somewhere between
+  // flashLow and flashEst. Only the actual build knows exactly where.
+  const slack = (M.limits.flash_overestimate_pct || 0) / 100;
+  const flashLow = Math.round(flashEst * (1 - slack));
+
+  return {
+    eepromUsed, eepromAvail,                       // exact
+    flashEst, flashLow, flashTotal: M.limits.flash, // estimated
+    noHemi, pickedApps,
+  };
 }
 
 function renderMeters(b) {
   const ePct = Math.min(100, (b.eepromUsed / b.eepromAvail) * 100);
-  const fPct = Math.min(100, (b.flashUsed / b.flashTotal) * 100);
+  const fPct = Math.min(100, (b.flashEst / b.flashTotal) * 100);
   const eOver = b.eepromUsed > b.eepromAvail;
-  const fOver = b.flashUsed > b.flashTotal;
+
+  // Three states for flash, because the figure is an estimate:
+  //   fits      — even the high estimate is under the limit, so it will build
+  //   uncertain — high estimate is over but the low end isn't; only a real
+  //               build can settle it, and we let people try
+  //   over      — over even at the low end; it cannot fit
+  const flashState = b.flashEst <= b.flashTotal ? "fits"
+    : b.flashLow <= b.flashTotal ? "uncertain" : "over";
 
   document.getElementById("meters").innerHTML = `
     <div class="meter ${eOver ? "over" : ePct > 85 ? "warn" : ""}">
       <div class="meter-label">
-        <span>Settings memory <small>(apps)</small></span>
+        <span>Settings memory <small>(apps · exact)</small></span>
         <span>${b.eepromUsed} / ${b.eepromAvail} bytes</span>
       </div>
       <div class="bar"><span style="width:${ePct}%"></span></div>
       ${eOver ? `<div class="meter-msg">Over by ${b.eepromUsed - b.eepromAvail} bytes — remove an app.</div>` : ""}
     </div>
-    <div class="meter ${fOver ? "over" : fPct > 90 ? "warn" : ""}">
+    <div class="meter ${flashState === "over" ? "over" : flashState === "uncertain" || fPct > 90 ? "warn" : ""}">
       <div class="meter-label">
-        <span>Program space <small>(applet groups)</small></span>
-        <span>${KB(b.flashUsed)} / ${KB(b.flashTotal)}</span>
+        <span>Program space <small>(applets · estimate)</small></span>
+        <span>about ${KB(b.flashEst)} / ${KB(b.flashTotal)}</span>
       </div>
       <div class="bar"><span style="width:${fPct}%"></span></div>
-      ${fOver ? `<div class="meter-msg">Over by ${KB(b.flashUsed - b.flashTotal)} — remove an applet group.</div>` : ""}
-    </div>`;
+      ${flashState === "over"
+        ? `<div class="meter-msg">Too big by at least ${KB(b.flashLow - b.flashTotal)} — remove an applet group.</div>`
+        : flashState === "uncertain"
+        ? `<div class="meter-note">Close to the limit. This estimate rounds up, so it may well fit — the build will give you the exact figure.</div>`
+        : ""}
+    </div>
+    <p class="estimate-note">Settings memory is exact. Program space is an estimate that
+       deliberately rounds up (apps share code, which the compiler counts once), so the
+       real firmware is typically a little smaller than shown.</p>`;
 
   // grey out apps that cannot fit in what's left
   const room = b.eepromAvail - b.eepromUsed;
@@ -139,7 +163,10 @@ function renderMeters(b) {
     c.title = b.noHemi ? "Hemisphere is disabled, so applets are not included" : "";
   });
 
-  return !eOver && !fOver;
+  // Block only on things we know for certain: the exact EEPROM limit, and
+  // flash that cannot fit even at the low end of the estimate. "Uncertain"
+  // is allowed through — the build is the arbiter, and it fails cheaply now.
+  return { ok: !eOver && flashState !== "over", uncertain: flashState === "uncertain" };
 }
 
 function configLine() {
@@ -152,7 +179,7 @@ function configLine() {
 
 function update() {
   const b = budget();
-  const ok = renderMeters(b);
+  const { ok, uncertain } = renderMeters(b);
   const line = configLine();
   document.getElementById("config-line").textContent = line;
 
@@ -161,7 +188,9 @@ function update() {
   if (ok) {
     btn.href = `https://github.com/${REPO}/issues/new?template=custom-build.yml&config=${encodeURIComponent(line)}`;
     btn.classList.remove("disabled");
-    btn.textContent = nothing ? "Request build (stock firmware)" : "Request build on GitHub";
+    btn.textContent = uncertain ? "Request build (tight fit)"
+      : nothing ? "Request build (stock firmware)"
+      : "Request build on GitHub";
   } else {
     btn.removeAttribute("href");
     btn.classList.add("disabled");
