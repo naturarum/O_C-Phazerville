@@ -86,6 +86,19 @@ jobs:
       working-directory: software/
       run: python3 tools/gen_applet_guards.py --check
 
-    - name: Check build manifest consistency
+  manifest:
+    runs-on: ubuntu-latest
+    steps:
+    - uses: actions/checkout@v6
+
+    # The configurator's manifest describes the T32-builds firmware, not this
+    # branch, so the drift check needs that source to compare against.
+    - name: Check out firmware (stable T32)
+      uses: actions/checkout@v6
+      with:
+        ref: T32-builds
+        path: firmware
+
+    - name: Check build manifest matches the firmware it builds
       working-directory: software/
-      run: python3 res/check_manifest.py
+      run: python3 res/check_manifest.py --firmware ../firmware/software

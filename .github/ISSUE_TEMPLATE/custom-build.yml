@@ -15,8 +15,8 @@ body:
     id: config
     attributes:
       label: Build configuration
-      description: One `oc-build/1 ...` line (from the configurator), or legacy `/buildthis KEYWORD ...` syntax.
-      placeholder: "oc-build/1 target=T32 apps=+CALIBR8OR,+SCENES applets=-WTVCO"
+      description: One `oc-build/2 ...` line, produced by the configurator. Codes from the old builder are no longer valid.
+      placeholder: "oc-build/2 target=T32 apps=+CALIBR8OR,+SCENES groups=+SEQUENCING"
       render: text
     validations:
       required: true

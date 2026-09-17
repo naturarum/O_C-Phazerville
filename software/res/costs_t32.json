@@ -1,0 +1,231 @@
+{
+ "apps": {
+  "ENABLE_APP_ASR": {
+   "eeprom": 340,
+   "flash": 104492,
+   "flash_total": 262144,
+   "eeprom_delta": 30,
+   "flash_delta": 11472
+  },
+  "ENABLE_APP_AUTOMATONNETZ": {
+   "eeprom": 420,
+   "flash": 99772,
+   "flash_total": 262144,
+   "eeprom_delta": 110,
+   "flash_delta": 6752
+  },
+  "ENABLE_APP_BBGEN": {
+   "eeprom": 350,
+   "flash": 96396,
+   "flash_total": 262144,
+   "eeprom_delta": 40,
+   "flash_delta": 3376
+  },
+  "ENABLE_APP_BYTEBEATGEN": {
+   "eeprom": 378,
+   "flash": 97684,
+   "flash_total": 262144,
+   "eeprom_delta": 68,
+   "flash_delta": 4664
+  },
+  "ENABLE_APP_CALIBR8OR": {
+   "eeprom": 462,
+   "flash": 101100,
+   "flash_total": 262144,
+   "eeprom_delta": 152,
+   "flash_delta": 8080
+  },
+  "ENABLE_APP_CHORDS": {
+   "eeprom": 340,
+   "flash": 104308,
+   "flash_total": 262144,
+   "eeprom_delta": 30,
+   "flash_delta": 11288
+  },
+  "ENABLE_APP_DARKEST_TIMELINE": {
+   "eeprom": 322,
+   "flash": 96836,
+   "flash_total": 262144,
+   "eeprom_delta": 12,
+   "flash_delta": 3816
+  },
+  "ENABLE_APP_ENIGMA": {
+   "eeprom": 464,
+   "flash": 105488,
+   "flash_total": 262144,
+   "eeprom_delta": 154,
+   "flash_delta": 12468
+  },
+  "ENABLE_APP_FPART": {
+   "eeprom": null,
+   "flash": null,
+   "flash_fail": "build failed",
+   "eeprom_delta": null,
+   "flash_delta": null
+  },
+  "ENABLE_APP_H1200": {
+   "eeprom": 352,
+   "flash": 101636,
+   "flash_total": 262144,
+   "eeprom_delta": 42,
+   "flash_delta": 8616
+  },
+  "ENABLE_APP_LORENZ": {
+   "eeprom": 324,
+   "flash": 100028,
+   "flash_total": 262144,
+   "eeprom_delta": 14,
+   "flash_delta": 7008
+  },
+  "ENABLE_APP_METAQ": {
+   "eeprom": 382,
+   "flash": 104084,
+   "flash_total": 262144,
+   "eeprom_delta": 72,
+   "flash_delta": 11064
+  },
+  "ENABLE_APP_MIDI": {
+   "eeprom": 476,
+   "flash": 102260,
+   "flash_total": 262144,
+   "eeprom_delta": 166,
+   "flash_delta": 9240
+  },
+  "ENABLE_APP_NEURAL_NETWORK": {
+   "eeprom": 530,
+   "flash": 104340,
+   "flash_total": 262144,
+   "eeprom_delta": 220,
+   "flash_delta": 11320
+  },
+  "ENABLE_APP_PASSENCORE": {
+   "eeprom": 332,
+   "flash": 102804,
+   "flash_total": 262144,
+   "eeprom_delta": 22,
+   "flash_delta": 9784
+  },
+  "ENABLE_APP_PIQUED": {
+   "eeprom": 438,
+   "flash": 109564,
+   "flash_total": 262144,
+   "eeprom_delta": 128,
+   "flash_delta": 16544
+  },
+  "ENABLE_APP_POLYLFO": {
+   "eeprom": 336,
+   "flash": 105900,
+   "flash_total": 262144,
+   "eeprom_delta": 26,
+   "flash_delta": 12880
+  },
+  "ENABLE_APP_PONG": {
+   "eeprom": 314,
+   "flash": 94100,
+   "flash_total": 262144,
+   "eeprom_delta": 4,
+   "flash_delta": 1080
+  },
+  "ENABLE_APP_QUANTERMAIN": {
+   "eeprom": 494,
+   "flash": 107076,
+   "flash_total": 262144,
+   "eeprom_delta": 184,
+   "flash_delta": 14056
+  },
+  "ENABLE_APP_REFERENCES": {
+   "eeprom": 358,
+   "flash": 102892,
+   "flash_total": 262144,
+   "eeprom_delta": 48,
+   "flash_delta": 9872
+  },
+  "ENABLE_APP_SCENES": {
+   "eeprom": 446,
+   "flash": 99656,
+   "flash_total": 262144,
+   "eeprom_delta": 136,
+   "flash_delta": 6636
+  },
+  "ENABLE_APP_SEQUINS": {
+   "eeprom": 426,
+   "flash": 118136,
+   "flash_total": 262144,
+   "eeprom_delta": 116,
+   "flash_delta": 25116
+  }
+ },
+ "groups": {
+  "APPLETS_SEQUENCING": {
+   "eeprom": 310,
+   "flash": 170732,
+   "flash_total": 262144,
+   "eeprom_delta": 0,
+   "flash_delta": 77712
+  },
+  "APPLETS_QUANTIZERS": {
+   "eeprom": 310,
+   "flash": 111380,
+   "flash_total": 262144,
+   "eeprom_delta": 0,
+   "flash_delta": 18360
+  },
+  "APPLETS_MODULATION": {
+   "eeprom": 310,
+   "flash": 136428,
+   "flash_total": 262144,
+   "eeprom_delta": 0,
+   "flash_delta": 43408
+  },
+  "APPLETS_LOGIC_UTILITY": {
+   "eeprom": 310,
+   "flash": 126044,
+   "flash_total": 262144,
+   "eeprom_delta": 0,
+   "flash_delta": 33024
+  },
+  "APPLETS_WEIRDSTUFF": {
+   "eeprom": 310,
+   "flash": 107916,
+   "flash_total": 262144,
+   "eeprom_delta": 0,
+   "flash_delta": 14896
+  },
+  "APPLETS_CRAZYTOWN": {
+   "eeprom": 310,
+   "flash": 102644,
+   "flash_total": 262144,
+   "eeprom_delta": 0,
+   "flash_delta": 9624
+  }
+ },
+ "app_names": {
+  "ENABLE_APP_CALIBR8OR": "Calibr8or",
+  "ENABLE_APP_SCENES": "Scenery",
+  "ENABLE_APP_ASR": "CopierMaschine",
+  "ENABLE_APP_H1200": "Harrington 1200",
+  "ENABLE_APP_AUTOMATONNETZ": "Automatonnetz",
+  "ENABLE_APP_QUANTERMAIN": "Quantermain",
+  "ENABLE_APP_METAQ": "Meta-Q",
+  "ENABLE_APP_POLYLFO": "Quadraturia",
+  "ENABLE_APP_LORENZ": "Low-rents",
+  "ENABLE_APP_PIQUED": "Piqued",
+  "ENABLE_APP_SEQUINS": "Sequins",
+  "ENABLE_APP_BBGEN": "Dialectic Pong",
+  "ENABLE_APP_BYTEBEATGEN": "Viznutcracker",
+  "ENABLE_APP_CHORDS": "Acid Curds",
+  "ENABLE_APP_FPART": "4 Parts",
+  "ENABLE_APP_PASSENCORE": "Tension",
+  "ENABLE_APP_MIDI": "Captain MIDI",
+  "ENABLE_APP_DARKEST_TIMELINE": "Darkest Timeline",
+  "ENABLE_APP_ENIGMA": "Enigma",
+  "ENABLE_APP_NEURAL_NETWORK": "Neural Net",
+  "ENABLE_APP_PONG": "Pong",
+  "ENABLE_APP_REFERENCES": "References"
+ },
+ "baseline": {
+  "eeprom": 310,
+  "flash": 93020,
+  "flash_total": 262144
+ }
+}

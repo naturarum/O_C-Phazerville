@@ -99,3 +99,40 @@ pre#config-line {
 
 footer { color: var(--dim); font-size: .8rem; border-top: 1px solid var(--border); margin-top: 2.5rem; }
 footer a { color: var(--accent2); }
+
+/* --- budget meters ------------------------------------------------ */
+.built-on { color: var(--dim); font-size: .85rem; }
+.built-on strong { color: var(--accent2); }
+
+#meters { display: grid; gap: .7rem; margin-bottom: 1rem; }
+
+.meter-label {
+  display: flex; justify-content: space-between;
+  font-size: .85rem; margin-bottom: .25rem;
+}
+.meter-label small { color: var(--dim); }
+
+.bar {
+  height: 10px; background: #0d0f12;
+  border: 1px solid var(--border); border-radius: 5px; overflow: hidden;
+}
+.bar span { display: block; height: 100%; background: var(--accent2); transition: width .15s; }
+.meter.warn .bar span { background: var(--accent); }
+.meter.over .bar span { background: #e05252; }
+.meter-msg { color: #e05252; font-size: .8rem; margin-top: .25rem; }
+
+.cost { color: var(--dim); font-size: .75rem; margin-top: .15rem; }
+.cost .eeprom { color: var(--accent); }
+
+.card.wont-fit { opacity: .35; }
+.card.wont-fit strong { text-decoration: line-through; }
+.card.disabled { opacity: .35; }
+
+.card details { margin-top: .3rem; }
+.card details summary { color: var(--accent2); font-size: .75rem; cursor: pointer; }
+.card details small { color: var(--dim); font-size: .7rem; }
+
+.button.disabled {
+  background: var(--panel); color: var(--dim);
+  border-color: var(--border); cursor: not-allowed; pointer-events: none;
+}

@@ -27,7 +27,18 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
+    # Tooling (parser, manifest) lives on the default branch.
     - uses: actions/checkout@v6
+
+    # Firmware source is a pristine mirror of upstream's stable T32 branch.
+    # Nothing of ours is committed there, so what we compile is what upstream
+    # maintains and releases. Update it with:
+    #   git fetch upstream && git branch -f T32-builds upstream/T32 && git push
+    - name: Check out firmware (stable T32)
+      uses: actions/checkout@v6
+      with:
+        ref: T32-builds
+        path: firmware
 
     - name: Parse request
       id: parse
@@ -81,7 +92,7 @@ jobs:
 
     - name: Build firmware
       id: build
-      working-directory: software/
+      working-directory: firmware/software/
       env:
         CUSTOM_BUILD_FLAGS: ${{ steps.parse.outputs.CUSTOM_BUILD_FLAGS }}
       run: |
@@ -109,8 +120,9 @@ jobs:
       env:
         GH_TOKEN: ${{ github.token }}
       run: |
-        HEX=$(ls software/.pio/build/*/*.hex | head -1)
-        NAME="oC-custom-issue${{ github.event.issue.number }}-$(git rev-parse --short HEAD).hex"
+        HEX=$(ls firmware/software/.pio/build/*/*.hex | head -1)
+        FW_SHA=$(git -C firmware rev-parse --short HEAD)
+        NAME="oC-custom-issue${{ github.event.issue.number }}-t32-${FW_SHA}.hex"
         cp "$HEX" "$NAME"
         gh release upload custom-builds "$NAME" --clobber
         echo "ASSET_URL=https://github.com/${{ github.repository }}/releases/download/custom-builds/$NAME" >> "$GITHUB_OUTPUT"
