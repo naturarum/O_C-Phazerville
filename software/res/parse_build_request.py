@@ -75,6 +75,9 @@ def parse_strict(line, m):
                     if sign == "+":
                         if not a.get("t32", True):
                             fail(f"app {a['id']} is not available on Teensy 3.2")
+                        if a.get("hidden"):
+                            fail(f"app {a['id']} isn't offered for custom builds right now "
+                                 f"({a.get('hidden_reason', 'temporarily unavailable')})")
                         flags.append(f"-D{a['define']}")
                 elif key == "feats":
                     ft = feats.get(name)

@@ -1,8 +1,17 @@
 name: Custom Build (issue-ops)
 
 on:
-  issues:
-    types: [opened]
+  # PAUSED 2026-09-17. The automatic `issues: [opened]` trigger is disabled
+  # while the T3.2 build base is corrected (build from upstream's stable
+  # T32/v1.14 with a pinned toolchain) and the configurator gains real
+  # flash/EEPROM budget feedback. Without that budget display the builder
+  # let people select configurations that cannot physically fit, and the
+  # failure path misreported EEPROM overflow as a firmware bug.
+  # To re-enable: restore the `issues:` trigger below.
+  #
+  # issues:
+  #   types: [opened]
+  workflow_dispatch:
 
 permissions:
   contents: write   # upload release assets
@@ -85,7 +94,12 @@ jobs:
         cat sizes.txt >> "$GITHUB_OUTPUT"
         echo "EOF" >> "$GITHUB_OUTPUT"
         if grep -qE "region .FLASH. overflowed|greater than maximum allowed" build.log; then
-          echo "OVERFLOW=true" >> "$GITHUB_OUTPUT"
+          echo "OVERFLOW=flash" >> "$GITHUB_OUTPUT"
+        elif grep -qE "Apps use too much EEPROM space|EEPROM Allocation Exceeded" build.log; then
+          # Selecting too many apps exhausts the shared ~956-byte T3.2 app-data
+          # pool. This is a config problem, not a firmware bug — it must not
+          # fall through to the "please report this" branch.
+          echo "OVERFLOW=eeprom" >> "$GITHUB_OUTPUT"
         fi
         exit $CODE
 
@@ -131,12 +145,17 @@ jobs:
       uses: actions/github-script@v9
       with:
         script: |
-          const overflow = `${{ steps.build.outputs.OVERFLOW }}` === 'true';
+          const overflow = `${{ steps.build.outputs.OVERFLOW }}`;
           const sizes = `${{ steps.build.outputs.SIZES }}`;
           const runUrl = `${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}`;
-          const body = overflow
-            ? `**Your selection doesn't fit in the Teensy 3.2's 256KB flash.**\n\n\`\`\`\n${sizes}\n\`\`\`\nRemove an app or two (or disable more applets) and try again — the configurator shows what costs the most.`
-            : `The build failed unexpectedly — [build log](${runUrl}). Please report this; it's likely a firmware bug, not your config.`;
+          let body;
+          if (overflow === 'flash') {
+            body = `**Your selection doesn't fit in the Teensy 3.2's 256KB flash.**\n\n\`\`\`\n${sizes}\n\`\`\`\nRemove an app or two (or disable more applets) and try again.`;
+          } else if (overflow === 'eeprom') {
+            body = `**Your selection uses too much of the Teensy 3.2's settings memory.**\n\nThe module has a single ~956-byte pool that every enabled app shares for saved settings, and this combination exceeds it. Flash space isn't the limit here — the number of apps is.\n\nRemove one or two apps and try again. (Applets don't count toward this pool, so disabling applets won't help with *this* particular error.)`;
+          } else {
+            body = `The build failed for a reason I don't recognise — [build log](${runUrl}). This one is on the firmware, not your config; sorry for the detour.`;
+          }
           await github.rest.issues.createComment({
             ...context.repo, issue_number: context.issue.number, body
           });

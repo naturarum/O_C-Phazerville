@@ -104,7 +104,9 @@
         "ENVELOOP",
         "MSEG"
       ],
-      "t32": true
+      "t32": true,
+      "hidden": true,
+      "hidden_reason": "Not yet validated on hardware \u2014 build it locally if you want to try it."
     },
     {
       "id": "CALIBR8OR",

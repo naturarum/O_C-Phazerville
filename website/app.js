@@ -37,7 +37,10 @@ function renderTargets() {
 
 function renderApps() {
   const el = document.getElementById("apps");
-  el.innerHTML = manifest.apps.map(a => `
+  // `hidden` apps exist in the firmware but aren't offered here (e.g. not yet
+  // validated on hardware). They stay in the manifest so CI consistency
+  // checks still see them.
+  el.innerHTML = manifest.apps.filter(a => !a.hidden).map(a => `
     <label class="card ${a.t32 ? "" : "unavailable"}">
       <input type="checkbox" data-kind="app" value="${a.id}"
              ${a.t32 ? "" : "disabled"}>
