@@ -386,11 +386,14 @@ public:
 
     // does not modify the preset, only the manager
     void SetApplet(HEM_SIDE hemisphere, int index) {
-        // special case guard for first load
-        if (my_applet[hemisphere] >= 0 && my_applet[hemisphere] < HEMISPHERE_AVAILABLE_APPLETS)
-          HS::available_applets[my_applet[hemisphere]].instance[hemisphere]->Unload();
-        next_applet[hemisphere] = my_applet[hemisphere] = index;
+        if (index == my_applet[hemisphere]) return;
+        /*noInterrupts();*/
+        int oldidx = my_applet[hemisphere];
         HS::available_applets[index].instance[hemisphere]->BaseStart(hemisphere);
+        next_applet[hemisphere] = my_applet[hemisphere] = index;
+        if (oldidx >= 0 && oldidx < HEMISPHERE_AVAILABLE_APPLETS)
+          HS::available_applets[oldidx].instance[hemisphere]->Unload();
+        /*interrupts();*/
     }
     void ChangeApplet(HEM_SIDE h, int dir) {
         int index = HS::get_next_applet_index(next_applet[h], dir);
@@ -432,9 +435,7 @@ public:
     }
 
     void Controller() {
-        // Clock Setup applet handles internal clock duties
-        ClockSetup_instance.Controller();
-        // ^ this will process the queue and load presets
+        // Clock duties are now called from BaseController, before frame Load
 
         // this might be triggered by the internal clock...
         if (jump_trig_.Clock() && !HS::clock_m.auto_reset) {

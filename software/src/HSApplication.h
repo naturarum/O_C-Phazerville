@@ -37,6 +37,7 @@ using simfloat = int32_t;
 #include "HSClockManager.h"
 #include "HemisphereApplet.h"
 #include "HSUtils.h"
+#include "applets/ClockSetup.h"
 
 #define HSAPPLICATION_CURSOR_TICKS 4000
 #define HSAPPLICATION_5V 7680
@@ -50,6 +51,8 @@ using simfloat = int32_t;
 #endif
 
 using namespace HS;
+
+extern ClockSetup ClockSetup_instance;
 
 class HSApplication {
 public:
@@ -72,6 +75,9 @@ public:
     virtual void Resume() = 0;
 
     void BaseController() {
+        // process the clock first - very important!
+        ClockSetup_instance.Controller();
+
         // Load the IO frame from CV inputs
         HS::frame.Load();
 
